@@ -1,5 +1,5 @@
 // Offline-first: serve from cache instantly, refresh the cache in the background.
-const V = 'bim-v1';
+const V = 'bim-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
