@@ -42,7 +42,7 @@ h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-
 .intent{font-size:var(--m);color:var(--mute);margin:0 0 32px;max-width:34ch}
 .lab{font-size:var(--sm);color:var(--mute);margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:32px}
-.pcard{text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:background .25s,border-color .25s,transform .15s}
+.pcard{text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:8px;transition:background .25s,border-color .25s,transform .15s}
 .pcard b{font-family:var(--serif);font-weight:400;font-size:var(--l);line-height:1}
 .pcard span{font-size:var(--sm);line-height:1.35;color:var(--mute)}
 .pcard[aria-pressed=true]{background:var(--s2);border-color:var(--acc)}
@@ -64,7 +64,7 @@ h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-
   <div class="body px"><div class="wrap">
     <div class="hello" id="hello">Good evening</div>
     <h1>Before I meditate</h1>
-    <p class="intent">No need to force anything. Let go, settle, enjoy what’s already here.</p>
+    <p class="intent">I don’t have to force any of this. Just practice letting go, settling, and enjoying what’s already here.</p>
     <p class="lab">Today’s practice</p>
     <div class="grid" id="pgrid"></div>
     <p class="phint" id="phint"></p>
@@ -212,69 +212,57 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({mins,prac,ivl}))}ca
 const buzz=()=>{try{navigator.vibrate?.(8)}catch(e){}};
 
 /* ---------- data ---------- */
+/* Every line below comes from Alex's own notes. Nothing invented. */
 const P={
-samadhi:{k:'s',name:'Samādhi',sub:'Breath — collected, content',hint:'20 min · check-in bell to catch wandering',def:[20,10],
- why:['A sweeter pleasure than following thoughts','Give it a chance.'],
- cards:[{h:'Warmth',list:['May you feel at home.','May you feel deeply nourished.','May you feel kind and loving.']},
-        {h:'Connect with the breath',p:'One natural, wholehearted breath. Feel the whole body.',say:'Am I still breathing?'}],
- cues:['Light focus, one breath at a time.','The subtle breath is why I’m here.','Calm abiding — the cow on the sunny hill.'],
+samadhi:{k:'s',name:'Samādhi',hint:'20 min · check-in bell every 10 min',def:[20,10],
+ why:['Samādhi is a sweeter pleasure than following thoughts','Give it a chance!'],
+ cards:[{h:'Warmth, kindness, gladness',list:['May you feel at home.','May you feel deeply nourished by your experiences.','May you feel kind and loving.']},
+        {h:'Connect with the breath',p:'One natural, wholehearted breath. Feel the whole body. Enjoy any pleasantness.',say:'Am I still breathing?'}],
+ cues:['A light focus on the breath, one breath at a time.','The subtle breath is why I’m here!','A cow chewing grass on a sunny hill — calm abiding, sweet contentment.'],
  done:'The next interesting thing can wait.'},
-jhana:{k:'j',name:'Jhāna',sub:'Find the pleasant, let it grow',hint:'45 min · no check-in bell, nothing to break absorption',def:[45,0],soft:1,
- why:['Deeper pleasure is available','Let it find you.'],
- cards:[{h:'Find the pleasant',p:'Hands, heart, a slight smile. Where does it already feel good?',say:'Relish it.'},
-        {h:'Let it grow',p:'Breathe however feels good. Release effort as it deepens.',say:'Realize · release · relish · remain.'}],
- cues:['Breath as energy, body as energy body.','Increasing subtlety, more than concentration.','Metta or a smile can be the doorway in.'],
- done:'Emerge slowly. Notice the afterglow.'},
-metta:{k:'m',name:'Metta',sub:'Warmth and kindness',hint:'20 min · soft bell to refresh the phrases',def:[20,5],
- why:['Let the heart lead','Feel it more than think it.'],
- cards:[{h:'Start with someone easy',p:'A friend, a pet — or yourself. Hand on the heart if it helps.',say:'There you are.'},
-        {h:'Offer the phrases',list:['May you feel at home.','May you feel at ease.','May you feel kind and loving.']}],
- cues:['Feel the phrases in the whole body.','Rest in the warmth itself, not the words.','Sounds nearby? Bring them to the fire.'],
- done:'Carry the warmth to the next person you pass.'},
-mudita:{k:'d',name:'Muditā',sub:'Gladness for others',hint:'20 min · soft bell to widen the circle',def:[20,5],
- why:['Joy is everywhere to share','Their joy can be mine.'],
- cards:[{h:'Someone doing well',p:'Picture their happiness or good fortune. Let it touch you.',say:'I’m so glad for you.'},
-        {h:'Let gladness spread',list:['May your happiness continue.','May your joy grow.','May your good fortune never leave you.']}],
- cues:['Feel the gladness in the chest and face.','Widen — friends, strangers, all beings.','Savor it. Don’t reach for more.'],
- done:'Notice someone’s good fortune today — and be glad.'}
+jhana:{k:'j',name:'Jhāna',hint:'45 min · no check-in bell',def:[45,0],soft:1,
+ why:['There’s a deeper pleasure available than following thoughts','Give it a chance!'],
+ cards:[{h:'Respond to what’s good',p:'What way of breathing feels good right now? Energizing, opening, healing, soothing.',say:'What does it feel like to come home?'},
+        {h:'Release effort more and more',p:'As you deepen, things just get more subtle and less effortful.',say:'Realize · release · relish · remain.'}],
+ cues:['Breath is the energy and the body is the energy body.','It’s more about increasing subtlety than concentration.','Look for ways I prevent myself from enjoying it, and just relax them.'],
+ done:'I get to carry that feeling into my day.'},
+metta:{k:'m',name:'Metta',hint:'20 min · check-in bell every 5 min',def:[20,5],
+ why:['Learn to give yourself love, warmth and compassion','It feels so good to settle.'],
+ cards:[{h:'Get the whole body involved',p:'Hand on chest — showing care.',say:'May I be loved.'},
+        {h:'Metta phrases',list:['May you feel at home.','May you feel at ease.','May you feel kind and loving.']}],
+ cues:['Same with metta — get the whole body involved.','Multiple pegs for metta.','Bring distractions to be by the fire — send them some love.'],
+ done:'Do metta for everyone I pass on the street — happy, peaceful.'},
+mudita:{k:'d',name:'Muditā',hint:'20 min · check-in bell every 5 min',def:[20,5],
+ why:['Gladness — just see if it’s here','JUST to be alive.'],
+ cards:[{h:'Gladness',list:['Contentment.','Metta.','Not self.','JUST to be alive.']},
+        {h:'Trailheads',p:'Really find things and emotions that resonate for me, and use these as trailheads.',say:'Curiosity and open-heartedness stoke the fire.'}],
+ cues:['Gladness — just see if it’s here.','Curiosity and open-heartedness stoke the fire.','Bring playfulness as much as possible.'],
+ done:'I get to savor so much more of life.'}
 };
-/* Reminders, built per practice. Breath-based cues only go to breath-based practices;
-   heart-practice cues only to metta/muditā; jhāna borrows metta as a doorway. */
-const W=back=>['Wandering?','Relax, reconnect, renew interest.','You’re doin great bud!!',['Talk to yourself like you’d talk to Noodles.','Every gentle return is practicing the freedom to choose where attention goes.',back]];
-const T=obj=>['Enticing thoughts?',`Allow the little dissatisfaction. Give ${obj} priority.`,'Not right now.',['“There isn’t anything for you there.”','Would I really rather be thinking? There’s a deeper pleasure available.']];
-const SOUND=heart=>['Sounds or difficult emotions?','Say yes. Allow, feel, give kind regard. Nothing needs to stop.','It is how it is — and I’m glad, so I can practice with it.',['Feel it in the body, not the story.',heart?'Bring the sounds to the fire — send them some love.':'Sounds are just happening. Let them come and go.','Anxiety is just “wind.” Mantra: “I’m okay.”']];
-const STRAIN_B=['Straining or controlling?','Unclench. Soften. Let breathing happen naturally.','Surrender.',['Be breathed rather than doing the breathing.','Release the focus — when more settled, throw a pebble in.','Surrender to gravity. Feel as if resting in a hot tub.']];
-const STRAIN_H=['Forcing the feeling?','Offer the phrase, then let it land. Warmth can’t be forced.','Surrender.',['Relax the face, chest and belly.','The intention is enough.']];
-const SCAT_B=['Very scattered?','Release focus. Widen to the whole body and mind. Settle, then gently try again.','',['Focus on just one breath. Extend it only 5–10%.','Sluff off stress with a few sharp exhales and holds.']];
-const SCAT_H=['Very scattered?','Slow down. One phrase per out-breath.','',['Fewer words — even just “at home.”','Open your eyes and look around if it’s too intense.']];
-const DULL_B=['Dull or foggy?','Brighten the attention.','',['Expand awareness to the whole body.','Long breaths, emphasizing the in-breath.','Imagine the whole body filled with bright light, like the sun.']];
-const DULL_H=['Dull or foggy?','Make the image vivid.','',['See their face, their smile, a specific moment.','Sit up a little. Smile slightly.']];
-const GOOD_B=['Feeling good?','Savor, surrender, rest. Don’t reach for more.','',['Don’t think about the pleasantness — stay with direct experience.','Look for ways you hold back from enjoying it, and relax them.']];
-const GOOD_H=w=>[`${w} growing?`,'Rest in it. Let the phrases fall away.','',['Pick them back up only if it fades.','Let it spread through the whole body.']];
-const PITI=['Pīti too strong or jittery?','Relax around it. Let it be.','Rest in the calm underneath.',['Shift toward the quieter contentment — sukha.','Widen to the whole body so it has room.']];
-const GRAB=['Grabbing at the good feeling?','Don’t reach. Let it come to you.','Open, surrender, abandon yourself to it.',['Realize · release · relish · remain.','Effort fades as it deepens. Let it.']];
-const DOOR=['Can’t find anything pleasant?','Use a doorway.','What does it feel like to come home?',['Feel the corner of a slight smile.','Metta: “May I feel at home.”','A trailhead: fresh powder, a perfect shower, sunshine.']];
-P.samadhi.rem=[W('Relax back into the breath.'),T('the breath'),STRAIN_B,SCAT_B,DULL_B,SOUND(0),GOOD_B,PITI];
-P.jhana.rem=[DOOR,GRAB,PITI,W('Relax back into whatever feels good.'),T('the pleasant'),STRAIN_B,SCAT_B,DULL_B,SOUND(0)];
-P.metta.rem=[
- ['Phrases going flat?','Switch the being or the phrase.','May you feel at home.',['Many pegs for metta — whatever brings warmth back.','Picture them smiling.']],
- ['Hard to feel anything?','The intention is enough. Keep offering.','I’m okay.',['Hand on the chest.','Go back to the easiest being — or yourself.']],
- W('Return to the warmth and the phrases.'),T('the warmth'),STRAIN_H,SCAT_H,DULL_H,SOUND(1),GOOD_H('Warmth')];
-P.mudita.rem=[
- ['Envy or comparison?','Meet it with kindness. Then return.','This belongs.',['It’s a part of me trying to serve me.','Go back to someone easy to be glad for.']],
- ['Gladness hard to find?','Start with your own simple joys.','Just to be alive.',['Fresh powder. A perfect shower. Sunshine.','Then let that warmth go to someone else.']],
- W('Return to the gladness.'),T('the gladness'),STRAIN_H,SCAT_H,DULL_H,SOUND(1),GOOD_H('Gladness')];
+const W=breath=>['Wandering?','Relax, reconnect, renew interest.','You’re doin great bud!!',['Talk to yourself like you’d talk to Noodles.','Every time I gently let go of a thought and return, I’m practicing the freedom to choose where my attention goes.'].concat(breath?['When the mind wonders what to do next, just relax back into the breath.']:[])];
+const T=breath=>['Enticing thoughts?',breath?'Allow the little dissatisfaction. Give the breath priority.':'Allow the little dissatisfaction.','Not right now.',['“There isn’t anything for you there.”','Would I REALLY rather be thinking? Thoughts capture my curiosity and emotions.']];
+const STRAIN=breath=>['Straining or controlling?',breath?'Unclench. Soften. Let breathing happen naturally. Tension isn’t a problem to solve.':'Unclench. Soften. Tension isn’t a problem to solve.','Surrender.',breath?['Encourage being breathed rather than doing the breathing.','Release the focus — when you feel more settled, throw a pebble in.','Surrender to gravity. Feel as if you’re resting in a hot tub.']:['I don’t need to force concentration or eliminate tension.','Easy · loving · forgiving · allowing.']];
+const SCAT=breath=>['Very scattered?','Release focus. Widen to the whole body and mind. Settle, then gently try again.','',(breath?['Extend the breath. Focus on just one breath.','Sluff off the stress with sharp exhales and holds.']:[]).concat(['Open your eyes and look around if it’s too intense.'])];
+const DULL=(breath,metta)=>['Dull?','Expand awareness to the whole body.','',(breath?['Long breaths.','Focus on the in-breath.']:[]).concat(['Imagine the whole body filled with a bright white light, like the sun.']).concat(metta?['Multiple pegs for metta.']:[])];
+const SOUND=heart=>['Sounds or difficult emotions?','Say YES. Allow, feel, give kind regard. Nothing needs to stop.','It is how it is — and I’m glad, so I can practice with it.',['Notice the bodily sensations of emotion.',heart?'Bring distractions to be by the fire — send them some love.':'Become willing to be with sounds, so my aversion doesn’t hurt others.','Don’t call anxiety “anxiety.” Tuere calls it “wind.”','A mantra like “I’m okay” helps when I think “I should fix this.”']];
+const CRAVE=['Craving or aversion?','Appreciate that you noticed it. Say thank you!!','It needs to be loved.',['It’s a part of me that finds something important and is trying to serve me.','Let it stay and hang out in awareness, and extend it loving-kindness.']];
+const GOOD=jh=>['Feeling good?','Savor, surrender, rest. Don’t reach for more.','',['Don’t think about the pleasantness. Just stay with the direct experience.','Open, surrender, just savor, and allow the attention to rest.'].concat(jh?['Open up and abandon yourself to the pīti.','Look for ways I prevent myself from enjoying it, and just relax them.']:[])];
+const WANT=['Wanting the pleasant?','Desire for pleasant experiences prevents them.','Surrender to the flow.',['Realize · release · relish · remain.']];
+const TRAIL=['Need a trailhead?','Really find things and emotions that resonate for me.','What does it feel like to come home?',['The joy in the corner of my smile — the more I crank it up, the more happiness.','Feel as if you’re resting in a hot tub.','Surrender to gravity.']];
+P.samadhi.rem=[W(1),T(1),STRAIN(1),SCAT(1),DULL(1,0),SOUND(0),CRAVE,GOOD(0),WANT];
+P.jhana.rem=[GOOD(1),WANT,TRAIL,W(1),T(1),STRAIN(1),SCAT(1),DULL(1,1),SOUND(1),CRAVE];
+P.metta.rem=[W(0),T(0),STRAIN(0),SCAT(0),DULL(0,1),SOUND(1),CRAVE,GOOD(0)];
+P.mudita.rem=[TRAIL,W(0),T(0),STRAIN(0),SCAT(0),DULL(0,0),SOUND(1),CRAVE,GOOD(0)];
 
-/* Notes: each section and line tagged with the practices it serves (s j m d). */
 const lib=[
-['Why I practice','sjmd',['It feels so good to settle — to let go of stress, tension, anxiety and activation.',['The sweetness of samādhi: deeply focused, collected, content, needing nothing else.','sj'],'I carry it into my day — less hurried, more relaxed, more present.','I savor so much more of life: sunshine, nature, food, music, people.','I get better at letting go — less pulled around by every thought and urge.',['I become more patient, kind, forgiving and compassionate.','md']]],
-['Phrases','sjmd',[['#Metta','sjm'],['May you feel at home','sjm'],['May you feel at ease','sjm'],['May you feel kind and loving','sjm'],['May I come home','sjm'],['May we all feel safe here','sjm'],['#Muditā','d'],['May your happiness continue','d'],['May your joy grow','d'],['May your good fortune never leave you','d'],'#Equanimity','I am here and I am not leaving.','This belongs.','May I be with things as they are.',['May this part be held in kindness.','smd'],'May I act from care, not fear.']],
-['Breathing (Rob Burbea)','sj',['Feel expansion and contraction of the whole space, not just the rib cage.','Feel energization and relaxation through the whole space; notice currents.',['Respond to what feels good right now — energizing, opening, healing, soothing.','j'],'Like riding a bike with gears: sensitive to the situation.','Experiment one breath at a time. Enjoy one slightly longer breath, then let the body breathe naturally.','You can gently influence the breath without taking over responsibility for it.']],
-['Things that work','sjmd',['Surrender to gravity.',['Feel the edge of the body breathing.','sj'],'What does it feel like to come home?',['Feel as if resting in a hot tub.','sj'],['The joy in the corner of my smile — crank the smile up a little.','jmd'],['Sluff off stress with sharp exhales and holds.','sj'],['Hand on the chest — showing care.','md'],['Awareness looking for itself does not find it, and rests.','s'],['When there’s some stability, gather the mind around the breath with a gentle “shhhh.”','s'],['Wholehearted attention — surrender into the breath, even for a moment.','s']]],
-['Pleasantness, pīti and sukha','sj',['Samādhi slows the habitual mind — and we’re also savoring the good.','Learn to recognize the pleasant while it’s there, then rest in it instead of thinking or wanting more.','Gladness — just see if it’s here: contentment, metta, not-self, just to be alive.',['Happiness span: how long can I stay with the good before the mind wanders?','j']]],
-['Difficult emotions','sjmd',['Notice the bodily sensations. Give space around the emotion, and kindness.','We’re not trying to stop aversion. We’re learning to be with it.','Craving or aversion showed up? Say thank you — it’s a part of me trying to serve me.','Resistance to the whole practice? Breathe it in, breathe out empathy for everyone who feels the same.','RAIN should be quick — and it really helps to be relaxed.']],
-['What tends to break up samādhi','sj',['Self-consciousness — fear of not looking right, being unliked.','Other people’s sounds — sniffing, coughing, heavy breathing.','Pain from posture or the sciatic nerve.','General anxiety — resistance to it, fear it won’t go away.','Heavy or sugary food before sitting. Wanting pleasant experiences, which prevents them.']],
-['Trailheads for gladness','jmd',['Living in California, in the forest in the mountains.','A beautiful fiancée.','Mom’s kindness.','Flowing through fresh powder.','A perfect-temperature shower.','Sunbathing somewhere warm.']]
+['Why I practice','sjmd',['It feels so good to settle — to let go of stress, tension, anxiety and activation.',['I love the sweetness of samādhi — deeply focused, collected, content.','sj'],'I get to carry that feeling into my day.','I get to savor so much more of life — sunshine, nature, food, music, people.','I get better at letting go and being free.',['I become more patient, kind, forgiving and compassionate toward myself and others.','md']]],
+['Phrases','sjmd',['#Metta','May you feel at home','May you feel at ease','May you feel kind and loving','God loves me','May I be loved','May I come home','May we all feel safe here','#Equanimity','I am here and I am not leaving.','This belongs.','May I be with things as they are.','May this part be held in kindness.','May I act from care, not fear.']],
+['Breathing (Rob Burbea)','sj',['Expansion and contraction of the whole space, not just the rib cage.','Energization and relaxation that you can feel in the whole space.','Respond to what’s good. What way of breathing feels good right now?','Like riding a bike with gears — respond to the situation.','Extend by only 5–10%.','Experiment with individual breaths rather than maintaining a pattern.','Be breathed rather than doing the breathing.']],
+['Things that work','sjmd',['Surrender to gravity.',['Feel the edge of the body breathing.','sj'],'What does it feel like to come home?','Feel as if you’re resting in a hot tub.','The joy in the corner of my smile.',['Sluff off the stress with sharp exhales and holds.','sj'],['Hand on chest — showing care.','md'],['Awareness looking for itself does not find it, and rests.','s'],['When you feel some stability, gather the mind around breathing with a gentle “shhhh.”','s'],['Surrender into the breath, even for a moment.','s']]],
+['Pleasantness, pīti and sukha','sj',['Don’t think about the pleasantness. Just stay with the direct experience.','Samādhi slows the habitual mind — and we’re also savoring the good.','Learn to recognize the pleasant while it’s there — which is hard!','Gladness — just see if it’s here.',['Happiness span — how long can you be happy before the mind gets distracted?','j']]],
+['Difficult emotions','sjmd',['Notice the bodily sensations of emotion. Give space around it, and kindness.','We’re not trying to stop aversion. We’re learning to be with it.','The mind wants to think instead of feel, as it feels more in control.','Breathe the resistance in, breathe out empathy for everyone who feels the same.','RAIN should be quick! Really helps to be relaxed.']],
+['What breaks up my samādhi','sj',['Self-consciousness.','Other people’s sounds — sniffing, coughing, breathing heavily.','Pain from sitting posture or the sciatic nerve.','General anxiety — resistance to it, fear it won’t go away.','Eating heavy or sugary food before I sit.','Desire for pleasant experiences, which prevents them.']],
+['Trailheads','jmd',['Living in California.','How lucky we are to live in the forest in the mountains.','Having a beautiful fiancée.','Mom’s kindness.','Flowing through fresh powder on a mountain.','A perfect-temperature shower.','Sunbathing somewhere.']]
 ];
 
 /* ---------- state ---------- */
@@ -290,7 +278,7 @@ const show=s=>{screen=s;document.querySelectorAll('.screen').forEach(e=>e.classL
 const h=new Date().getHours();
 $('hello').textContent=h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
 const drawHome=()=>{
-  $('pgrid').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pcard" data-p="${k}" aria-pressed="${k===prac}"><b>${v.name}</b><span>${v.sub}</span></button>`).join('');
+  $('pgrid').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pcard" data-p="${k}" aria-pressed="${k===prac}"><b>${v.name}</b></button>`).join('');
   $('mins').innerHTML=MINS.map(m=>`<button class="pill" data-m="${m}" aria-pressed="${m===mins}">${m} min</button>`).join('');
   $('ivl').innerHTML=[0,5,10].map(m=>`<button data-i="${m}" aria-pressed="${m===ivl}">${m?'Every '+m+' min':'Off'}</button>`).join('');
   const x=P[prac];$('phint').textContent=x.hint;
@@ -311,10 +299,10 @@ const deck=$('deck'),prog=$('prog');
 const card=(k,c)=>`<div class="kick">${k}</div><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${c.list?`<ul class="phr">${c.list.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${c.say?`<p class="say">${c.say}</p>`:''}`;
 const slides=()=>{const x=P[prac];return[
 `<div class="kick">Before I begin</div><h2>${x.why[0]}</h2><p class="say">${x.why[1]}</p>`,
-`<div class="kick">1 of 4</div><h2>Welcome what’s here</h2><p>Restlessness and resistance too.</p><p class="say">This too is my home.</p>`,
-`<div class="kick">2 of 4</div><h2>Settle the body</h2><p>Drop the shoulders. Sink into a few deep breaths.</p><div class="orbw" aria-hidden="true"><div class="orb"></div><span class="lin">in</span><span class="lout">sink</span></div><p class="say">Relaaaaxx baby… It’s all good.</p>`,
+`<div class="kick">1 of 4</div><h2>Welcome what’s here</h2><p>Even restlessness or resistance.</p><p class="say">This too is my home.</p>`,
+`<div class="kick">2 of 4</div><h2>Really take time to settle</h2><p>Drop shoulders. 3–4 deep, sinking, relaxing breaths. Invite tension to soften.</p><div class="orbw" aria-hidden="true"><div class="orb"></div><span class="lin">in</span><span class="lout">sink</span></div><p class="say">Relaaaaxx baby… It’s all good.</p>`,
 card('3 of 4',x.cards[0]),card('4 of 4 · '+x.name,x.cards[1]),
-`<div class="kick">The attitude</div><p class="att"><span>Easy</span><span>Loving</span><span>Forgiving</span><span>Allowing</span></p><p class="say">Soften. Surrender.</p>`
+`<div class="kick">The attitude</div><p class="att"><span>Easy</span><span>Loving</span><span>Forgiving</span><span>Allowing</span></p><p class="say">Soften. Relax. Ease. Surrender.</p>`
 ]};
 let N=6;
 const build=()=>{const s=slides();N=s.length;deck.innerHTML=s.map(c=>`<div class="slide"><div class="ct">${c}</div></div>`).join('');prog.innerHTML='<i></i>'.repeat(N);
