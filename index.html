@@ -93,7 +93,7 @@ h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-
 .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;display:flex}
 .ct{margin:auto;width:100%;max-width:560px;padding:24px var(--px) 32px}
 .kick{color:var(--sup);font-size:var(--sm)}
-.ct>*{opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.slide .ct>*{opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .slide.cur .ct>*{opacity:1;transform:none}
 .slide.cur .ct>*:nth-child(2){transition-delay:.08s}.slide.cur .ct>*:nth-child(3){transition-delay:.18s}.slide.cur .ct>*:nth-child(4){transition-delay:.3s}.slide.cur .ct>*:nth-child(5){transition-delay:.42s}
 .slide p{font-size:var(--m);color:var(--mute);margin:0 0 24px;max-width:34ch}
@@ -150,8 +150,12 @@ h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-
 
 <!-- ============ DONE ============ -->
 <style>
-#done .ct{text-align:left}
-#done .sat{color:var(--mute);margin:0 0 32px}
+#done{overflow-y:auto}
+#done .ct{text-align:left;padding-top:calc(env(safe-area-inset-top) + 40px);padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+.carryline{font-family:var(--serif);font-weight:300;font-size:var(--l);line-height:1.3;color:var(--acc);margin:0 0 40px}
+.down{margin:0 0 24px}
+.remember{color:var(--mute);margin:0 0 32px;max-width:34ch}
+#done .sat{color:var(--mute);margin:0 0 16px}
 .carry{background:var(--s1);border-radius:20px;padding:24px;margin-bottom:24px}
 .carry p.lab{font-family:Inter;font-size:var(--sm);color:var(--mute);margin-bottom:8px}
 .carry p{font-family:var(--serif);font-size:var(--l);line-height:1.3;margin:0}
@@ -160,7 +164,10 @@ h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-
   <div class="ct px">
     <h2>Welcome back.</h2>
     <p class="sat" id="sat">You sat for 20 minutes.</p>
-    <div class="carry"><p class="lab">Carry it into the day</p><p id="carry">The next interesting thing can wait.</p></div>
+    <p class="carryline" id="carry"></p>
+    <p class="lab">Downshifting through the day</p>
+    <div class="down" id="down"></div>
+    <p class="remember">I can stop, soften, and enjoy being here. The next interesting thing can wait.</p>
     <button class="primary" id="fin">Done</button>
   </div>
 </section>
@@ -219,7 +226,7 @@ samadhi:{k:'s',name:'Samādhi',hint:'20 min · check-in bell every 10 min',def:[
  cards:[{h:'Warmth, kindness, gladness',list:['May you feel at home.','May you feel deeply nourished by your experiences.','May you feel kind and loving.']},
         {h:'Connect with the breath',p:'One natural, wholehearted breath. Feel the whole body. Enjoy any pleasantness.',say:'Am I still breathing?'}],
  cues:['A light focus on the breath, one breath at a time.','The subtle breath is why I’m here!','A cow chewing grass on a sunny hill — calm abiding, sweet contentment.'],
- done:'The next interesting thing can wait.'},
+ done:'Just feeling good in my own body.'},
 jhana:{k:'j',name:'Jhāna',hint:'45 min · no check-in bell',def:[45,0],soft:1,
  why:['There’s a deeper pleasure available than following thoughts','Give it a chance!'],
  cards:[{h:'Respond to what’s good',p:'What way of breathing feels good right now? Energizing, opening, healing, soothing.',say:'What does it feel like to come home?'},
@@ -251,9 +258,17 @@ const WANT=['Wanting the pleasant?','Desire for pleasant experiences prevents th
 const TRAIL=['Need a trailhead?','Really find things and emotions that resonate for me.','What does it feel like to come home?',['The joy in the corner of my smile — the more I crank it up, the more happiness.','Feel as if you’re resting in a hot tub.','Surrender to gravity.']];
 P.samadhi.rem=[W(1),T(1),STRAIN(1),SCAT(1),DULL(1,0),SOUND(0),CRAVE,GOOD(0),WANT];
 P.jhana.rem=[GOOD(1),WANT,TRAIL,W(1),T(1),STRAIN(1),SCAT(1),DULL(1,1),SOUND(1),CRAVE];
-P.metta.rem=[W(0),T(0),STRAIN(0),SCAT(0),DULL(0,1),SOUND(1),CRAVE,GOOD(0)];
+P.metta.rem=[['May this part be held in kindness.','','',['Loving kindness for Maya.','Anger when people drive slow in front of me.','The part of me that shuts down and pouts when my needs aren’t met.']],W(0),T(0),STRAIN(0),SCAT(0),DULL(0,1),SOUND(1),CRAVE,GOOD(0)];
 P.mudita.rem=[TRAIL,W(0),T(0),STRAIN(0),SCAT(0),DULL(0,0),SOUND(1),CRAVE,GOOD(0)];
 
+const DOWN=[
+['Interrupt the momentum.',['Close the laptop, put the phone away, and choose not to start another stimulating activity. Let there be a little space between things.']],
+['Reconnect with the body.',['Drop the shoulders. Take three deep, relaxing breaths. Feel where I’m holding tension and allow it to soften if it wants to.']],
+['Welcome what’s here.',['Notice any restlessness, tension, or desire to do something else. Feel it in the body rather than automatically following the thoughts. Soften, relax, ease, allow.']],
+['Give myself some unstructured, single-tasking time.',['Sit with tea for 15 minutes after work or getting home, just being.','Walk without other stimulation, feeling my feet, the rhythm of walking, and my surroundings.','On long drives, use the felt sense of the vehicle as an anchor. Sounds are happening, sights are happening.','Practice doing one thing at a time, even something as simple as walking to make tea.','Bring in metta and kindness when helpful.']],
+['Reconnect with simple pleasures.',['Notice sunshine, warmth, nature, the breath, sounds, or whatever feels good in direct experience. Savor it without needing more.']],
+['Let the settling happen.',['There’s no need to force calm, monitor whether it’s working, or make this another task to accomplish.']]
+];
 const lib=[
 ['Why I practice','sjmd',['It feels so good to settle — to let go of stress, tension, anxiety and activation.',['I love the sweetness of samādhi — deeply focused, collected, content.','sj'],'I get to carry that feeling into my day.','I get to savor so much more of life — sunshine, nature, food, music, people.','I get better at letting go and being free.',['I become more patient, kind, forgiving and compassionate toward myself and others.','md']]],
 ['Phrases','sjmd',['#Metta','May you feel at home','May you feel at ease','May you feel kind and loving','God loves me','May I be loved','May I come home','May we all feel safe here','#Equanimity','I am here and I am not leaving.','This belongs.','May I be with things as they are.','May this part be held in kindness.','May I act from care, not fear.']],
@@ -262,6 +277,7 @@ const lib=[
 ['Pleasantness, pīti and sukha','sj',['Don’t think about the pleasantness. Just stay with the direct experience.','Samādhi slows the habitual mind — and we’re also savoring the good.','Learn to recognize the pleasant while it’s there — which is hard!','Gladness — just see if it’s here.',['Happiness span — how long can you be happy before the mind gets distracted?','j']]],
 ['Difficult emotions','sjmd',['Notice the bodily sensations of emotion. Give space around it, and kindness.','We’re not trying to stop aversion. We’re learning to be with it.','The mind wants to think instead of feel, as it feels more in control.','Breathe the resistance in, breathe out empathy for everyone who feels the same.','RAIN should be quick! Really helps to be relaxed.']],
 ['What breaks up my samādhi','sj',['Self-consciousness.','Other people’s sounds — sniffing, coughing, breathing heavily.','Pain from sitting posture or the sciatic nerve.','General anxiety — resistance to it, fear it won’t go away.','Eating heavy or sugary food before I sit.','Desire for pleasant experiences, which prevents them.']],
+['Downshifting through the day','sjmd',DOWN.flatMap(([t,l])=>[t].concat(l.length>1?l:[]))],
 ['Trailheads','jmd',['Living in California.','How lucky we are to live in the forest in the mountains.','Having a beautiful fiancée.','Mom’s kindness.','Flowing through fresh powder on a mountain.','A perfect-temperature shower.','Sunbathing somewhere.']]
 ];
 
@@ -283,7 +299,7 @@ const drawHome=()=>{
   $('ivl').innerHTML=[0,5,10].map(m=>`<button data-i="${m}" aria-pressed="${m===ivl}">${m?'Every '+m+' min':'Off'}</button>`).join('');
   const x=P[prac];$('phint').textContent=x.hint;
   $('pcue').innerHTML=`<div class="pc"><b>${x.name}</b><ul>${x.cues.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
-  $('sits').innerHTML=x.rem.map(([t,m,q,l])=>`<details class="acc"><summary>${t}</summary><p class="main">${m}</p>${q?`<p class="q">${q}</p>`:''}<ul>${l.map(y=>`<li>${y}</li>`).join('')}</ul></details>`).join('');
+  $('sits').innerHTML=x.rem.map(([t,m,q,l])=>`<details class="acc"><summary>${t}</summary>${m?`<p class="main">${m}</p>`:''}${q?`<p class="q">${q}</p>`:''}<ul>${l.map(y=>`<li>${y}</li>`).join('')}</ul></details>`).join('');
   $('ntitle').textContent='Notes · '+x.name;
   const has=t=>!t||t.includes(x.k);
   $('lib').innerHTML=lib.filter(([,t])=>has(t)).map(([t,,l])=>`<details class="acc"><summary>${t}</summary><ul>${l.map(y=>Array.isArray(y)?y:[y,'']).filter(([,tg])=>has(tg)).map(([y])=>y[0]==='#'?`<h4>${y.slice(1)}</h4>`:`<li class="${t==='Phrases'?'ph':''}">${y}</li>`).join('')}</ul></details>`).join('');
@@ -346,6 +362,7 @@ sitEl.onclick=e=>{if(e.target.closest('button'))return;sitEl.classList.toggle('p
 ['pointerup','pointerleave','pointercancel'].forEach(v=>e.addEventListener(v,()=>{clearTimeout(ht);if(e.classList.contains('hold')){e.classList.remove('hold');if(screen==='sit')dimSoon()}}));
 e.onclick=v=>{if(v.detail===0)finish(false)}}
 $('fin').onclick=()=>show('home');
+$('down').innerHTML=DOWN.map(([t,l])=>`<details class="acc"><summary>${t}</summary><ul>${l.map(y=>`<li>${y}</li>`).join('')}</ul></details>`).join('');
 
 /* ---------- sheets ---------- */
 let openSheet=null;
