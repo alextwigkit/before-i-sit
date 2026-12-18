@@ -219,7 +219,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({mins,prac,ivl}))}ca
 const buzz=()=>{try{navigator.vibrate?.(8)}catch(e){}};
 
 /* ---------- data ---------- */
-/* Every line below comes from Alex's own notes. Nothing invented. */
+/* Every line below comes from Alex's own notes, except the muditā phrases, which Alex approved. */
 const P={
 samadhi:{k:'s',name:'Samādhi',hint:'20 min · check-in bell every 10 min',def:[20,10],
  why:['Samādhi is a sweeter pleasure than following thoughts','Give it a chance!'],
@@ -242,8 +242,8 @@ metta:{k:'m',name:'Metta',hint:'20 min · check-in bell every 5 min',def:[20,5],
 mudita:{k:'d',name:'Muditā',hint:'20 min · check-in bell every 5 min',def:[20,5],
  why:['Gladness — just see if it’s here','JUST to be alive.'],
  cards:[{h:'Gladness',list:['Contentment.','Metta.','Not self.','JUST to be alive.']},
-        {h:'Trailheads',p:'Really find things and emotions that resonate for me, and use these as trailheads.',say:'Curiosity and open-heartedness stoke the fire.'}],
- cues:['Gladness — just see if it’s here.','Curiosity and open-heartedness stoke the fire.','Bring playfulness as much as possible.'],
+        {h:'Muditā phrases',list:['May your happiness continue.','May your joy keep growing.','May your good fortune not leave you.','May you savor all the sweet little moments.']}],
+ cues:['May your happiness continue · may your joy keep growing.','Curiosity and open-heartedness stoke the fire.','Bring playfulness as much as possible.'],
  done:'I get to savor so much more of life.'}
 };
 const W=breath=>['Wandering?','Relax, reconnect, renew interest.','You’re doin great bud!!',['Talk to yourself like you’d talk to Noodles.','Every time I gently let go of a thought and return, I’m practicing the freedom to choose where my attention goes.'].concat(breath?['When the mind wonders what to do next, just relax back into the breath.']:[])];
@@ -271,7 +271,7 @@ const DOWN=[
 ];
 const lib=[
 ['Why I practice','sjmd',['It feels so good to settle — to let go of stress, tension, anxiety and activation.',['I love the sweetness of samādhi — deeply focused, collected, content.','sj'],'I get to carry that feeling into my day.','I get to savor so much more of life — sunshine, nature, food, music, people.','I get better at letting go and being free.',['I become more patient, kind, forgiving and compassionate toward myself and others.','md']]],
-['Phrases','sjmd',['#Metta','May you feel at home','May you feel at ease','May you feel kind and loving','God loves me','May I be loved','May I come home','May we all feel safe here','#Equanimity','I am here and I am not leaving.','This belongs.','May I be with things as they are.','May this part be held in kindness.','May I act from care, not fear.']],
+['Phrases','sjmd',['#Metta','May you feel at home','May you feel at ease','May you feel kind and loving','God loves me','May I be loved','May I come home','May we all feel safe here',['#Muditā','d'],['May your happiness continue','d'],['May your joy keep growing','d'],['May your good fortune not leave you','d'],['May you savor all the sweet little moments','d'],['How lucky you are','d'],['Glad for you — your joy is my joy','d'],'#Equanimity','I am here and I am not leaving.','This belongs.','May I be with things as they are.','May this part be held in kindness.','May I act from care, not fear.']],
 ['Breathing (Rob Burbea)','sj',['Expansion and contraction of the whole space, not just the rib cage.','Energization and relaxation that you can feel in the whole space.','Respond to what’s good. What way of breathing feels good right now?','Like riding a bike with gears — respond to the situation.','Extend by only 5–10%.','Experiment with individual breaths rather than maintaining a pattern.','Be breathed rather than doing the breathing.']],
 ['Things that work','sjmd',['Surrender to gravity.',['Feel the edge of the body breathing.','sj'],'What does it feel like to come home?','Feel as if you’re resting in a hot tub.','The joy in the corner of my smile.',['Sluff off the stress with sharp exhales and holds.','sj'],['Hand on chest — showing care.','md'],['Awareness looking for itself does not find it, and rests.','s'],['When you feel some stability, gather the mind around breathing with a gentle “shhhh.”','s'],['Surrender into the breath, even for a moment.','s']]],
 ['Pleasantness, pīti and sukha','sj',['Don’t think about the pleasantness. Just stay with the direct experience.','Samādhi slows the habitual mind — and we’re also savoring the good.','Learn to recognize the pleasant while it’s there — which is hard!','Gladness — just see if it’s here.',['Happiness span — how long can you be happy before the mind gets distracted?','j']]],
