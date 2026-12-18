@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120e17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meditate">
+<title>Before I Meditate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120e17;--s1:#1c1624;--s2:#2a2033;--line:rgba(255,255,255,.08);--ink:#f2ebe5;--mute:#a89eb4;--dim:#6f6579;--acc:#f2b49b;--accink:#2a1820;--sup:#a597d1;--serif:"Newsreader",Georgia,serif;--ease:cubic-bezier(.2,.7,.2,1);--xl:clamp(36px,10vw,46px);--l:24px;--m:17px;--sm:14px;--px:max(22px,env(safe-area-inset-left))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:var(--m)/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.screen.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.px{padding-left:var(--px);padding-right:max(22px,env(safe-area-inset-right))}
+.wrap{width:100%;max-width:560px;margin:0 auto}
+.primary{width:100%;min-height:56px;border-radius:999px;background:var(--acc);color:var(--accink);font-weight:600;font-size:var(--m);box-shadow:0 12px 32px -14px rgba(242,180,155,.6);transition:transform .15s}
+.primary:active,.pcard:active,.pill:active,.icon:active,.links button:active,.pbtn button:active{transform:scale(.97)}
+.icon,.links button,.pbtn button,.seg button{transition:transform .15s,background .2s,color .2s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<style>
+#home .body{flex:1;overflow-y:auto;padding-top:calc(env(safe-area-inset-top) + 34px);padding-bottom:20px}
+.hello{color:var(--mute);font-size:var(--sm)}
+h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-size:var(--xl);line-height:1.05;letter-spacing:-.01em;margin:8px 0 16px}
+.intent{font-size:var(--m);color:var(--mute);margin:0 0 32px;max-width:34ch}
+.lab{font-size:var(--sm);color:var(--mute);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:32px}
+.pcard{text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:background .25s,border-color .25s,transform .15s}
+.pcard b{font-family:var(--serif);font-weight:400;font-size:var(--l);line-height:1}
+.pcard span{font-size:var(--sm);line-height:1.35;color:var(--mute)}
+.pcard[aria-pressed=true]{background:var(--s2);border-color:var(--acc)}
+.pcard[aria-pressed=true] b{color:var(--acc)}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--px)) 32px;padding:0 var(--px)}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:46px;min-width:60px;padding:0 16px;border-radius:999px;background:var(--s1);border:1px solid var(--line);color:var(--mute);font-variant-numeric:tabular-nums;transition:background .2s,color .2s,transform .15s}
+.pill[aria-pressed=true]{background:var(--s2);border-color:var(--acc);color:var(--ink);font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+.seg button{min-height:44px;border-radius:12px;color:var(--mute);font-size:var(--sm);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+.phint{font-size:var(--sm);color:var(--dim);margin:-20px 0 32px}
+.foot{padding-top:12px;padding-bottom:calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(to top,var(--bg) 75%,rgba(18,14,23,0))}
+.links{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.links button{min-height:46px;padding:0 16px;color:var(--mute);font-size:var(--sm);border-radius:999px}
+.links button:active{background:var(--s1)}
+</style>
+<section class="screen on" id="home">
+  <div class="body px"><div class="wrap">
+    <div class="hello" id="hello">Good evening</div>
+    <h1>Before I meditate</h1>
+    <p class="intent">No need to force anything. Let go, settle, enjoy what’s already here.</p>
+    <p class="lab">Today’s practice</p>
+    <div class="grid" id="pgrid"></div>
+    <p class="phint" id="phint"></p>
+    <p class="lab">Length</p>
+    <div class="pills" id="mins"></div>
+    <p class="lab">Check-in bell</p>
+    <div class="seg" id="ivl"></div>
+  </div></div>
+  <div class="foot px"><div class="wrap">
+    <button class="primary" id="go">Settle in</button>
+    <div class="links"><button data-open="during">Reminders</button><button data-open="notes">Notes</button><button id="just">Just sit</button></div>
+  </div></div>
+</section>
+
+<!-- ============ SETTLE ============ -->
+<style>
+#settle .top{display:flex;align-items:center;gap:10px;padding-top:calc(env(safe-area-inset-top) + 10px)}
+.icon{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.icon:active{background:var(--s1)}
+.prog{flex:1;display:flex;gap:5px}
+.prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.prog i.done::after{transform:scaleX(1)}
+.deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;display:flex}
+.ct{margin:auto;width:100%;max-width:560px;padding:24px var(--px) 32px}
+.kick{color:var(--sup);font-size:var(--sm)}
+.ct>*{opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.slide.cur .ct>*{opacity:1;transform:none}
+.slide.cur .ct>*:nth-child(2){transition-delay:.08s}.slide.cur .ct>*:nth-child(3){transition-delay:.18s}.slide.cur .ct>*:nth-child(4){transition-delay:.3s}.slide.cur .ct>*:nth-child(5){transition-delay:.42s}
+.slide p{font-size:var(--m);color:var(--mute);margin:0 0 24px;max-width:34ch}
+.slide .say{font-family:var(--serif);font-weight:300;font-size:var(--l);line-height:1.3;color:var(--acc);margin:0;max-width:none}
+.phr{list-style:none;padding:0;margin:0 0 20px}
+.slide .phr{margin:0 0 8px}.phr li{font-family:var(--serif);font-size:var(--l);line-height:1.3;padding:12px 0;border-bottom:1px solid var(--line)}
+.phr li:last-child{border:0}
+.slide .att{line-height:1.15;margin-bottom:24px;color:var(--ink);max-width:none}
+.att span{display:block}.att span:nth-child(even){color:var(--acc)}
+.orbw{position:relative;height:220px;display:grid;place-items:center;margin:8px 0 24px}
+.orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(242,180,155,.6),rgba(165,151,209,.22) 58%,rgba(165,151,209,0) 71%);animation:breathe 12s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.5)}42%,50%{transform:scale(1)}}
+.orbw span{position:absolute;font-size:var(--sm);color:var(--ink)}
+.lin{animation:lin 12s infinite}.lout{animation:lout 12s infinite;opacity:0}
+@keyframes lin{0%,38%{opacity:1}46%,94%{opacity:0}100%{opacity:1}}
+@keyframes lout{0%,44%{opacity:0}52%,88%{opacity:1}96%,100%{opacity:0}}
+.bar{display:flex;gap:12px;align-items:center;padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.bar .icon{width:58px;height:58px;border:1px solid var(--line);font-size:22px;color:var(--ink)}
+</style>
+<section class="screen" id="settle">
+  <div class="top px"><button class="icon" id="close" aria-label="Back to start">✕</button><div class="prog" id="prog"></div><button class="icon" id="skip" style="width:auto;padding:0 10px;border-radius:999px">Skip</button></div>
+  <div class="deck" id="deck"></div>
+  <div class="bar px"><button class="icon" id="back" aria-label="Previous">‹</button><button class="primary" id="next">Next</button></div>
+</section>
+
+<!-- ============ SIT (eyes closed) ============ -->
+<style>
+#sit{background:#000;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.closed{font-family:var(--serif);font-weight:300;font-size:var(--l);color:#c9bdd3;animation:fade 7s ease 3.5s forwards}
+.closed small{display:block;font-family:Inter;font-size:var(--sm);color:#6b6075;margin-top:10px}
+@keyframes fade{to{opacity:0}}
+.peek{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .5s}
+#sit.peeking .peek{opacity:1;pointer-events:auto}
+#sit.peeking .closed{display:none}
+.left{font-family:var(--serif);font-weight:300;font-size:64px;color:#d8cee0;font-variant-numeric:tabular-nums;line-height:1}
+.track{width:180px;height:2px;background:#221c28;border-radius:2px;margin:14px 0 8px;overflow:hidden}
+.track i{display:block;height:100%;background:#7d6a73;transform-origin:left}
+.peek small{color:#6b6075;font-size:var(--sm);margin-bottom:24px}
+.pbtn{display:flex;gap:10px}
+.pbtn button{min-height:50px;padding:0 22px;border-radius:999px;border:1px solid #3a3042;color:#b3a7bd;position:relative;overflow:hidden}
+#end::before{content:"";position:absolute;inset:0;background:rgba(242,180,155,.22);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+#end.hold::before{transform:scaleX(1);transition:transform .9s linear}
+</style>
+<section class="screen" id="sit">
+  <div class="closed" id="closed">Close your eyes.<small>A bell rings at the end. Tap anytime to peek.</small></div>
+  <div class="peek">
+    <small id="pname" style="margin:0 0 8px"></small>
+    <div class="left" id="left">20:00</div>
+    <div class="track"><i id="trk"></i></div>
+    <small>Dims again on its own</small>
+    <div class="pbtn"><button data-open="during">Reminders</button><button id="end">Hold to end</button></div>
+  </div>
+</section>
+
+<!-- ============ DONE ============ -->
+<style>
+#done .ct{text-align:left}
+#done .sat{color:var(--mute);margin:0 0 32px}
+.carry{background:var(--s1);border-radius:20px;padding:24px;margin-bottom:24px}
+.carry p.lab{font-family:Inter;font-size:var(--sm);color:var(--mute);margin-bottom:8px}
+.carry p{font-family:var(--serif);font-size:var(--l);line-height:1.3;margin:0}
+</style>
+<section class="screen" id="done">
+  <div class="ct px">
+    <h2>Welcome back.</h2>
+    <p class="sat" id="sat">You sat for 20 minutes.</p>
+    <div class="carry"><p class="lab">Carry it into the day</p><p id="carry">The next interesting thing can wait.</p></div>
+    <button class="primary" id="fin">Done</button>
+  </div>
+</section>
+
+<!-- ============ SHEETS ============ -->
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:39}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:90dvh;margin:0 auto;max-width:640px;background:var(--s1);border-radius:28px 28px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .45s var(--ease);z-index:40;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.sheet.on{transform:none}
+.shead{padding:10px 22px 6px;touch-action:none}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 10px}
+.shead div{display:flex;justify-content:space-between;align-items:center}
+.shead h3{font-size:20px;font-weight:600;margin:0}
+.shead .icon{background:var(--s2);width:40px;height:40px;font-size:14px}
+.sbody{overflow-y:auto;padding:6px 22px calc(env(safe-area-inset-bottom) + 28px);overscroll-behavior:contain}
+.pc{background:var(--s2);border-radius:16px;padding:16px;margin:8px 0 8px}
+.pc b{display:block;font-size:var(--sm);font-weight:500;color:var(--mute)}
+.pc ul{list-style:none;margin:6px 0 0;padding:0;color:var(--ink)}.pc li{margin:8px 0;line-height:1.45}
+.acc{border-top:1px solid var(--line)}
+.acc:first-of-type{border-top:0}
+.acc summary{list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:500;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid var(--sup);border-bottom:1.5px solid var(--sup);transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+.acc[open] summary::after{transform:rotate(225deg) translateY(-1px)}
+.acc .main{margin:0 0 6px;color:var(--ink)}
+.acc .q{color:var(--acc);margin:0 0 12px}
+.acc ul{list-style:none;margin:0 0 20px;padding:0 0 0 14px;border-left:1.5px solid var(--line);color:var(--mute)}
+.acc li{margin:8px 0}
+.acc li.ph{color:var(--ink)}
+.acc h4{font-size:var(--sm);font-weight:500;color:var(--sup);margin:16px 0 0}
+</style>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sh-during" role="dialog" aria-label="During the sit" inert>
+  <div class="shead"><div class="grab"></div><div><h3>During the sit</h3><button class="icon" data-close aria-label="Close">✕</button></div></div>
+  <div class="sbody"><div id="pcue"></div><div id="sits"></div></div>
+</div>
+<div class="sheet" id="sh-notes" role="dialog" aria-label="Practice notes" inert>
+  <div class="shead"><div class="grab"></div><div><h3>Practice notes</h3><button class="icon" data-close aria-label="Close">✕</button></div></div>
+  <div class="sbody" id="lib"></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='bim-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({mins,prac,ivl}))}catch(e){}};
+const buzz=()=>{try{navigator.vibrate?.(8)}catch(e){}};
+
+/* ---------- data ---------- */
+const P={
+samadhi:{name:'Samādhi',sub:'Breath — collected, content',hint:'20 min · check-in bell to catch wandering',def:[20,10],
+ why:['A sweeter pleasure than following thoughts','Give it a chance.'],
+ cards:[{h:'Warmth',list:['May you feel at home.','May you feel deeply nourished.','May you feel kind and loving.']},
+        {h:'Connect with the breath',p:'One natural, wholehearted breath. Feel the whole body.',say:'Am I still breathing?'}],
+ cues:['Light focus, one breath at a time.','The subtle breath is why I’m here.','Calm abiding — the cow on the sunny hill.'],
+ order:[0,1,2,3,4,5,6],extra:[],done:'The next interesting thing can wait.'},
+jhana:{name:'Jhāna',sub:'Find the pleasant, let it grow',hint:'45 min · no check-in bell, nothing to break absorption',def:[45,0],soft:1,
+ why:['Deeper pleasure is available','Let it find you.'],
+ cards:[{h:'Find the pleasant',p:'Hands, heart, a slight smile. Where does it already feel good?',say:'Relish it.'},
+        {h:'Let it grow',p:'Breathe however feels good. Release effort as it deepens.',say:'Realize · release · relish · remain.'}],
+ cues:['Breath as energy, body as energy body.','Increasing subtlety, more than concentration.','Look for how you hold back the enjoyment — relax it.'],
+ order:[6,2,0,1,4,5],extra:[
+  ['Pīti too strong or jittery?','Relax around it. Let it be.','Rest in the calm underneath.',['Shift toward the quieter contentment — sukha.','Widen to the whole body so it has room.']],
+  ['Grabbing at the good feeling?','Don’t reach. Let it come to you.','Open, surrender, abandon yourself to it.',['Don’t think about the pleasantness — stay with direct experience.','Effort fades as it deepens. Let it.']]],
+ done:'Emerge slowly. Notice the afterglow.'},
+metta:{name:'Metta',sub:'Warmth and kindness',hint:'20 min · soft bell to refresh the phrases',def:[20,5],
+ why:['Let the heart lead','Feel it more than think it.'],
+ cards:[{h:'Start with someone easy',p:'A friend, a pet — or yourself. Hand on the heart if it helps.',say:'There you are.'},
+        {h:'Offer the phrases',list:['May you feel at home.','May you feel at ease.','May you feel kind and loving.']}],
+ cues:['Feel the phrases in the whole body.','Rest in the warmth itself, not the words.','Sounds nearby? Bring them to the fire.'],
+ order:[0,5,2,4],extra:[
+  ['Phrases going flat?','Switch the being or the phrase.','May you feel at home.',['Many pegs for metta — whatever brings warmth back.','Picture them smiling.']],
+  ['Hard to feel anything?','The intention is enough. Keep offering.','I’m okay.',['Hand on the chest.','Go back to the easiest being — or yourself.']]],
+ done:'Carry the warmth to the next person you pass.'},
+mudita:{name:'Muditā',sub:'Gladness for others',hint:'20 min · soft bell to widen the circle',def:[20,5],
+ why:['Joy is everywhere to share','Their joy can be mine.'],
+ cards:[{h:'Someone doing well',p:'Picture their happiness or good fortune. Let it touch you.',say:'I’m so glad for you.'},
+        {h:'Let gladness spread',list:['May your happiness continue.','May your joy grow.','May your good fortune never leave you.']}],
+ cues:['Feel the gladness in the chest and face.','Widen — friends, strangers, all beings.','Savor it. Don’t reach for more.'],
+ order:[0,5,2,4],extra:[
+  ['Envy or comparison?','Meet it with kindness. Then return.','This belongs.',['It’s a part of me trying to serve me.','Go back to someone easy to be glad for.']],
+  ['Gladness hard to find?','Start with your own simple joys.','Just to be alive.',['Fresh powder. A perfect shower. Sunshine.','Then let that warmth go to someone else.']]],
+ done:'Notice someone’s good fortune today — and be glad.'}
+};
+const sits=[
+['Wandering?','Relax, reconnect, renew interest.','You’re doin great bud!!',['Talk to yourself like you’d talk to Noodles.','Every gentle return is practicing the freedom to choose where attention goes.','When the mind wonders what to do next, relax back into the breath.']],
+['Enticing thoughts?','Allow the little dissatisfaction. Give the breath priority.','Not right now.',['“There isn’t anything for you there.”','Would I really rather be thinking? There’s a deeper pleasure available.','Step out of the contents and into real-time experience.']],
+['Straining or controlling?','Unclench. Soften. Let breathing happen naturally. Tension isn’t a problem to solve.','Surrender.',['Be breathed rather than doing the breathing.','Release the focus — when more settled, throw a pebble in.','Surrender to gravity. Feel as if resting in a hot tub.','Feel the tightness within the larger body and keep relaxing it.']],
+['Very scattered?','Release focus. Widen to the whole body and mind. Settle, then gently try again.','',['Focus on just one breath. Extend it only 5–10%.','Sluff off stress with a few sharp exhales and holds.','Open your eyes and look around if it’s too intense.']],
+['Dull or foggy?','Brighten the attention.','',['Expand awareness to the whole body.','Long breaths, emphasizing the in-breath.','Imagine the whole body filled with bright white light, like the sun.']],
+['Sounds or difficult emotions?','Say yes. Allow, feel, give kind regard. Nothing needs to stop.','It is how it is — and I’m glad, so I can practice with it.',['Feel it in the body, not the story. The mind wants to think instead of feel.','Bring the sounds to the fire — send them some love.','Notice what’s telling you that you’re safe, like a cat checking a room.','Anxiety is just “wind.” Mantra: “I’m okay.”','Not me, not mine, not myself.']],
+['Feeling good?','Savor, surrender, rest. Don’t reach for more.','',['Don’t think about the pleasantness — stay with direct experience.','Open up and abandon yourself to the pīti.','Look for ways you hold back from enjoying it, and relax them.','Realize · release · relish · remain.']]
+];
+const lib=[
+['Why I practice',['It feels so good to settle — to let go of stress, tension, anxiety and activation.','The sweetness of samādhi: deeply focused, collected, content, needing nothing else.','I carry it into my day — less hurried, more relaxed, more present, feeling good in my body.','I savor so much more of life: sunshine, nature, food, music, people, the sweet little moments.','I get better at letting go and being free — less pulled around by every thought, urge and dopamine spiral.']],
+['Phrases',['#Metta','May you feel at home','May you feel at ease','May you feel kind and loving','May I come home','May we all feel safe here','God loves me','#Equanimity','I am here and I am not leaving.','This belongs.','May I be with things as they are.','May this part be held in kindness.','May I act from care, not fear.']],
+['Breathing (Rob Burbea)',['Feel expansion and contraction of the whole space, not just the rib cage.','Feel energization and relaxation through the whole space; notice currents.','Respond to what feels good right now — energizing, opening, healing, soothing. Don’t just fall into the default.','Like riding a bike with gears: sensitive to the situation.','Experiment one breath at a time. Enjoy one slightly longer breath, then let the body breathe naturally.','You can gently influence the breath without taking over responsibility for it.']],
+['Things that work',['Surrender to gravity.','Feel the edge of the body breathing.','What does it feel like to come home?','Feel as if resting in a hot tub.','The joy in the corner of my smile — crank the smile up a little.','Sluff off stress with sharp exhales and holds.','Awareness looking for itself does not find it, and rests.','When there’s some stability, gather the mind around the breath with a gentle “shhhh.”','Wholehearted attention — surrender into the breath, even for a moment.']],
+['Pleasantness, pīti and sukha',['Samādhi slows the habitual mind — and we’re also savoring the good.','Learn to recognize the pleasant while it’s there, then rest in it instead of thinking or wanting more.','Gladness — just see if it’s here: contentment, metta, not-self, just to be alive.','Happiness span: how long can I stay with the good before the mind wanders?']],
+['Difficult emotions',['Notice the bodily sensations. Give space around the emotion, and kindness.','Notice what else is here supporting you — birds, your feet — but stay with the emotion.','We’re not trying to stop aversion. We’re learning to be with it.','Craving or aversion showed up? Say thank you — it’s a part of me trying to serve me. Let it hang out in awareness with loving-kindness.','Resistance to the whole practice? Breathe it in, breathe out empathy for yourself and everyone who feels the same.','RAIN should be quick — and it really helps to be relaxed.']],
+['What tends to break up samādhi',['Self-consciousness — fear of not looking right, being unliked.','Other people’s sounds — sniffing, coughing, heavy breathing; fear of getting sick.','Pain from posture or the sciatic nerve — fear it will get worse.','General anxiety — resistance to it, fear it won’t go away.','Heavy or sugary food before sitting. Wanting pleasant experiences, which prevents them.']],
+['Trailheads for gladness',['Living in California, in the forest in the mountains.','A beautiful fiancée.','Mom’s kindness.','Flowing through fresh powder.','A perfect-temperature shower.','Sunbathing somewhere warm.']]
+];
+
+/* ---------- state ---------- */
+let prac=P[saved.prac]?saved.prac:'samadhi';
+const MINS=[5,10,15,20,25,30,45,60];
+let mins=MINS.includes(saved.mins)?saved.mins:P[prac].def[0];
+let ivl=[0,5,10].includes(saved.ivl)?saved.ivl:P[prac].def[1];
+let screen='home',step=0;
+
+const show=s=>{screen=s;document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===s))};
+
+/* ---------- home ---------- */
+const h=new Date().getHours();
+$('hello').textContent=h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+const drawHome=()=>{
+  $('pgrid').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pcard" data-p="${k}" aria-pressed="${k===prac}"><b>${v.name}</b><span>${v.sub}</span></button>`).join('');
+  $('mins').innerHTML=MINS.map(m=>`<button class="pill" data-m="${m}" aria-pressed="${m===mins}">${m} min</button>`).join('');
+  $('ivl').innerHTML=[0,5,10].map(m=>`<button data-i="${m}" aria-pressed="${m===ivl}">${m?'Every '+m+' min':'Off'}</button>`).join('');
+  const x=P[prac];$('phint').textContent=x.hint;
+  $('pcue').innerHTML=`<div class="pc"><b>${x.name}</b><ul>${x.cues.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
+  $('sits').innerHTML=x.extra.concat(x.order.map(i=>sits[i])).map(([t,m,q,l])=>`<details class="acc"><summary>${t}</summary><p class="main">${m}</p>${q?`<p class="q">${q}</p>`:''}<ul>${l.map(y=>`<li>${y}</li>`).join('')}</ul></details>`).join('');
+};
+$('pgrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;prac=b.dataset.p;[mins,ivl]=P[prac].def;save();drawHome();buzz()};
+$('mins').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mins=+b.dataset.m;save();drawHome();buzz()};
+$('ivl').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;ivl=+b.dataset.i;save();drawHome();buzz()};
+drawHome();
+requestAnimationFrame(()=>$('mins').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'}));
+
+/* ---------- settle deck ---------- */
+const deck=$('deck'),prog=$('prog');
+const card=(k,c)=>`<div class="kick">${k}</div><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${c.list?`<ul class="phr">${c.list.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${c.say?`<p class="say">${c.say}</p>`:''}`;
+const slides=()=>{const x=P[prac];return[
+`<div class="kick">Before I begin</div><h2>${x.why[0]}</h2><p class="say">${x.why[1]}</p>`,
+`<div class="kick">1 of 4</div><h2>Welcome what’s here</h2><p>Restlessness and resistance too.</p><p class="say">This too is my home.</p>`,
+`<div class="kick">2 of 4</div><h2>Settle the body</h2><p>Drop the shoulders. Sink into a few deep breaths.</p><div class="orbw" aria-hidden="true"><div class="orb"></div><span class="lin">in</span><span class="lout">sink</span></div><p class="say">Relaaaaxx baby… It’s all good.</p>`,
+card('3 of 4',x.cards[0]),card('4 of 4 · '+x.name,x.cards[1]),
+`<div class="kick">The attitude</div><p class="att"><span>Easy</span><span>Loving</span><span>Forgiving</span><span>Allowing</span></p><p class="say">Soften. Surrender.</p>`
+]};
+let N=6;
+const build=()=>{const s=slides();N=s.length;deck.innerHTML=s.map(c=>`<div class="slide"><div class="ct">${c}</div></div>`).join('');prog.innerHTML='<i></i>'.repeat(N);
+};
+const mark=()=>{[...prog.children].forEach((d,i)=>d.classList.toggle('done',i<=step));[...deck.children].forEach((d,i)=>d.classList.toggle('cur',i===step));$('back').disabled=false;
+  const last=step===N-1;$('next').textContent=last?'Close eyes & begin':'Next';$('skip').style.visibility=last?'hidden':'visible'};
+const go=(i,instant)=>{step=Math.max(0,Math.min(N-1,i));deck.scrollTo({left:step*deck.clientWidth,behavior:instant?'auto':'smooth'});mark()};
+let st;deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==step){step=i;mark();buzz()}},60)},{passive:true});
+const enterSettle=(i=0)=>{build();show('settle');wake();requestAnimationFrame(()=>go(i,true))};
+$('go').onclick=()=>enterSettle(0);
+$('next').onclick=()=>{buzz();step===N-1?startSit():go(step+1)};
+$('back').onclick=()=>{if(step===0){show('home');unwake()}else go(step-1)};
+$('close').onclick=()=>{show('home');unwake()};
+$('skip').onclick=()=>go(N-1);
+$('just').onclick=()=>startSit();
+document.addEventListener('keydown',e=>{if(screen!=='settle')return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
+addEventListener('resize',()=>{if(screen==='settle')go(step,true)});
+
+/* ---------- bells + wake ---------- */
+let ac=null,lock=null;
+const bell=soft=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.();const t=ac.currentTime,b=soft?324:432,v=soft?.12:.22,L=soft?4:7;
+  [[b,1],[b*2.01,.32],[b*2.99,.14],[b*4.2,.05]].forEach(([f,g])=>{const o=ac.createOscillator(),n=ac.createGain();o.type='sine';o.frequency.value=f;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(v*g,t+.015);n.gain.exponentialRampToValueAtTime(.0001,t+L*(1-g*.3));o.connect(n).connect(ac.destination);o.start(t);o.stop(t+L)})}catch(e){}};
+const wake=async()=>{try{if(!lock)lock=await navigator.wakeLock?.request('screen');lock?.addEventListener?.('release',()=>{lock=null})}catch(e){}};
+const unwake=()=>{try{lock?.release()}catch(e){}lock=null};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(screen==='sit'||screen==='settle'))wake()});
+
+/* ---------- sit ---------- */
+const sitEl=$('sit');let t0=0,end=0,nextIvl=0,tick=null,dimT=null;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function startSit(){$('pname').textContent=P[prac].name;bell();wake();t0=Date.now();end=t0+mins*60000;nextIvl=ivl?t0+ivl*60000:0;
+  sitEl.classList.remove('peeking');const c=$('closed');c.style.animation='none';c.offsetWidth;c.style.animation='';
+  show('sit');loop();clearInterval(tick);tick=setInterval(loop,500)}
+function loop(){const now=Date.now(),s=Math.max(0,Math.ceil((end-now)/1000));$('left').textContent=fmt(s);$('trk').style.transform=`scaleX(${1-(end-now)/(end-t0)})`;
+  if(nextIvl&&now>=nextIvl&&s>30){bell(true);nextIvl+=ivl*60000}
+  if(s<=0)finish(true)}
+function finish(rang){clearInterval(tick);clearTimeout(dimT);closeSheets();if(rang){if(P[prac].soft)bell(true);else{bell();setTimeout(bell,3000)}}$('carry').textContent=P[prac].done;
+  const m=Math.max(1,Math.round((Math.min(Date.now(),end)-t0)/60000));$('sat').textContent=`You sat for ${m} minute${m===1?'':'s'}.`;show('done');unwake()}
+const dimSoon=()=>{clearTimeout(dimT);dimT=setTimeout(()=>{if(!openSheet)sitEl.classList.remove('peeking')},9000)};
+sitEl.onclick=e=>{if(e.target.closest('button'))return;sitEl.classList.toggle('peeking');if(sitEl.classList.contains('peeking'))dimSoon()};
+{const e=$('end');let ht;e.addEventListener('pointerdown',()=>{e.classList.add('hold');clearTimeout(dimT);ht=setTimeout(()=>{buzz();finish(false)},900)});
+['pointerup','pointerleave','pointercancel'].forEach(v=>e.addEventListener(v,()=>{clearTimeout(ht);if(e.classList.contains('hold')){e.classList.remove('hold');if(screen==='sit')dimSoon()}}));
+e.onclick=v=>{if(v.detail===0)finish(false)}}
+$('fin').onclick=()=>show('home');
+
+/* ---------- sheets ---------- */
+$('lib').innerHTML=lib.map(([t,l])=>`<details class="acc"><summary>${t}</summary><ul>${l.map(x=>x[0]==='#'?`<h4>${x.slice(1)}</h4>`:`<li class="${t==='Phrases'?'ph':''}">${x}</li>`).join('')}</ul></details>`).join('');
+let openSheet=null;
+const openS=id=>{closeSheets(true);openSheet=$('sh-'+id);openSheet.inert=false;openSheet.classList.add('on');openSheet.querySelector('.sbody').scrollTop=0;$('scrim').classList.add('on');clearTimeout(dimT)};
+function closeSheets(quiet){document.querySelectorAll('.sheet').forEach(s=>{s.classList.remove('on');s.style.transform='';s.inert=true});$('scrim').classList.remove('on');openSheet=null;if(!quiet&&screen==='sit')dimSoon()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.stopPropagation();openS(o.dataset.open);return}if(e.target.closest('[data-close]'))closeSheets()});
+$('scrim').onclick=()=>closeSheets();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openSheet)closeSheets()});
+document.querySelectorAll('.shead').forEach(hd=>{let y0=null,dy=0;const sh=hd.parentElement;
+  hd.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;sh.style.transition='none'},{passive:true});
+  hd.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=`translateY(${dy}px)`},{passive:true});
+  hd.addEventListener('touchend',()=>{sh.style.transition='';if(dy>90)closeSheets();else sh.style.transform='';y0=null})});
+
+/* ---------- app shell ---------- */
+try{if('audioSession' in navigator)navigator.audioSession.type='playback'}catch(e){}
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
