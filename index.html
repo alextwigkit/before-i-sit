@@ -81,7 +81,7 @@ h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-
 
 <!-- ============ SETTLE ============ -->
 <style>
-#settle .top{display:flex;align-items:center;gap:10px;padding-top:calc(env(safe-area-inset-top) + 10px)}
+#settle .top{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;padding-top:calc(env(safe-area-inset-top) + 10px)}
 .icon{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--mute);font-size:15px}
 .icon:active{background:var(--s1)}
 .prog{flex:1;display:flex;gap:5px}
@@ -91,26 +91,27 @@ h1,.slide h2,#done h2,.slide .att{font-family:var(--serif);font-weight:300;font-
 .deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;display:flex}
-.ct{margin:auto;width:100%;max-width:560px;padding:24px var(--px) 32px}
+.ct{margin:auto;width:100%;max-width:560px;padding:24px var(--px) 32px;text-align:center}
+.slide h2{margin:0 0 20px}
 .kick{color:var(--sup);font-size:var(--sm)}
 .slide .ct>*{opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .slide.cur .ct>*{opacity:1;transform:none}
 .slide.cur .ct>*:nth-child(2){transition-delay:.08s}.slide.cur .ct>*:nth-child(3){transition-delay:.18s}.slide.cur .ct>*:nth-child(4){transition-delay:.3s}.slide.cur .ct>*:nth-child(5){transition-delay:.42s}
-.slide p{font-size:var(--m);color:var(--mute);margin:0 0 24px;max-width:34ch}
-.slide .say{font-family:var(--serif);font-weight:300;font-size:var(--l);line-height:1.3;color:var(--acc);margin:0;max-width:none}
+.slide p{font-size:var(--m);color:var(--mute);margin:0 auto;max-width:30ch}
+.slide .say{font-family:var(--serif);font-weight:300;font-size:var(--l);line-height:1.3;color:var(--acc);margin:0 auto 20px;max-width:none}
 .phr{list-style:none;padding:0;margin:0 0 20px}
-.slide .phr{margin:0 0 8px}.phr li{font-family:var(--serif);font-size:var(--l);line-height:1.3;padding:12px 0;border-bottom:1px solid var(--line)}
+.slide .phr{margin:0 0 20px}.phr li{font-family:var(--serif);font-weight:300;font-size:var(--l);line-height:1.3;padding:6px 0;color:var(--acc)}
 .phr li:last-child{border:0}
 .slide .att{line-height:1.15;margin-bottom:24px;color:var(--ink);max-width:none}
 .att span{display:block}.att span:nth-child(even){color:var(--acc)}
-.orbw{position:relative;height:220px;display:grid;place-items:center;margin:8px 0 24px}
+.orbw{position:relative;height:220px;display:grid;place-items:center;margin:0 0 20px}
 .orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(242,180,155,.6),rgba(165,151,209,.22) 58%,rgba(165,151,209,0) 71%);animation:breathe 12s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.5)}42%,50%{transform:scale(1)}}
 .orbw span{position:absolute;font-size:var(--sm);color:var(--ink)}
 .lin{animation:lin 12s infinite}.lout{animation:lout 12s infinite;opacity:0}
 @keyframes lin{0%,38%{opacity:1}46%,94%{opacity:0}100%{opacity:1}}
 @keyframes lout{0%,44%{opacity:0}52%,88%{opacity:1}96%,100%{opacity:0}}
-.bar{display:flex;gap:12px;align-items:center;padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.bar{width:100%;max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center;padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .bar .icon{width:58px;height:58px;border:1px solid var(--line);font-size:22px;color:var(--ink)}
 </style>
 <section class="screen" id="settle">
@@ -312,13 +313,13 @@ requestAnimationFrame(()=>$('mins').querySelector('[aria-pressed=true]')?.scroll
 
 /* ---------- settle deck ---------- */
 const deck=$('deck'),prog=$('prog');
-const card=(k,c)=>`<div class="kick">${k}</div><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${c.list?`<ul class="phr">${c.list.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${c.say?`<p class="say">${c.say}</p>`:''}`;
+const card=(k,c)=>`<h2>${c.h}</h2>${c.list?`<ul class="phr">${c.list.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${c.say?`<p class="say">${c.say}</p>`:''}${c.p?`<p>${c.p}</p>`:''}`;
 const slides=()=>{const x=P[prac];return[
-`<div class="kick">Before I begin</div><h2>${x.why[0]}</h2><p class="say">${x.why[1]}</p>`,
-`<div class="kick">1 of 4</div><h2>Welcome what’s here</h2><p>Even restlessness or resistance.</p><p class="say">This too is my home.</p>`,
-`<div class="kick">2 of 4</div><h2>Really take time to settle</h2><p>Drop shoulders. 3–4 deep, sinking, relaxing breaths. Invite tension to soften.</p><div class="orbw" aria-hidden="true"><div class="orb"></div><span class="lin">in</span><span class="lout">sink</span></div><p class="say">Relaaaaxx baby… It’s all good.</p>`,
+`<h2>${x.why[0]}</h2><p class="say">${x.why[1]}</p>`,
+`<h2>Welcome what’s here</h2><p class="say">This too is my home.</p><p>Even restlessness or resistance.</p>`,
+`<h2>Really take time to settle</h2><div class="orbw" aria-hidden="true"><div class="orb"></div><span class="lin">in</span><span class="lout">sink</span></div><p class="say">Relaaaaxx baby… It’s all good.</p><p>Drop shoulders. 3–4 deep, sinking, relaxing breaths. Invite tension to soften.</p>`,
 card('3 of 4',x.cards[0]),card('4 of 4 · '+x.name,x.cards[1]),
-`<div class="kick">The attitude</div><p class="att"><span>Easy</span><span>Loving</span><span>Forgiving</span><span>Allowing</span></p><p class="say">Soften. Relax. Ease. Surrender.</p>`
+`<p class="att"><span>Easy</span><span>Loving</span><span>Forgiving</span><span>Allowing</span></p><p class="say">Soften. Relax. Ease. Surrender.</p>`
 ]};
 let N=6;
 const build=()=>{const s=slides();N=s.length;deck.innerHTML=s.map(c=>`<div class="slide"><div class="ct">${c}</div></div>`).join('');prog.innerHTML='<i></i>'.repeat(N);
