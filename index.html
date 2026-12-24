@@ -231,14 +231,14 @@ samadhi:{k:'s',name:'Samādhi',hint:'20 min · check-in bell every 10 min',def:[
 jhana:{k:'j',name:'Jhāna',hint:'45 min · no check-in bell',def:[45,0],soft:1,
  why:['There’s a deeper pleasure available than following thoughts','Give it a chance!'],
  cards:[{h:'Respond to what’s good',p:'What way of breathing feels good right now? Energizing, opening, healing, soothing.',say:'What does it feel like to come home?'},
-        {h:'Release effort more and more',p:'As you deepen, things just get more subtle and less effortful.',say:'Realize · release · relish · remain.'}],
+        {h:'Release effort more and more',p:'As you deepen, things just get more subtle and less effortful.',say:'Open up and abandon yourself to the pīti.'}],
  cues:['Breath is the energy and the body is the energy body.','It’s more about increasing subtlety than concentration.','Look for ways I prevent myself from enjoying it, and just relax them.'],
  done:'I get to carry that feeling into my day.'},
 metta:{k:'m',name:'Metta',hint:'20 min · check-in bell every 5 min',def:[20,5],
  why:['Learn to give yourself love, warmth and compassion','It feels so good to settle.'],
  cards:[{h:'Get the whole body involved',p:'Hand on chest — showing care.',say:'May I be loved.'},
         {h:'Metta phrases',list:['May you feel at home.','May you feel at ease.','May you feel kind and loving.']}],
- cues:['Same with metta — get the whole body involved.','Multiple pegs for metta.','Bring distractions to be by the fire — send them some love.'],
+ cues:['Realize · release · relish · remain.','Same with metta — get the whole body involved.','Bring distractions to be by the fire — send them some love.'],
  done:'Do metta for everyone I pass on the street — happy, peaceful.'},
 mudita:{k:'d',name:'Muditā',hint:'20 min · check-in bell every 5 min',def:[20,5],
  why:['Gladness — just see if it’s here','JUST to be alive.'],
@@ -255,7 +255,7 @@ const DULL=(breath,metta)=>['Dull?','Expand awareness to the whole body.','',(br
 const SOUND=heart=>['Sounds or difficult emotions?','Say YES. Allow, feel, give kind regard. Nothing needs to stop.','It is how it is — and I’m glad, so I can practice with it.',['Notice the bodily sensations of emotion.',heart?'Bring distractions to be by the fire — send them some love.':'Become willing to be with sounds, so my aversion doesn’t hurt others.','Don’t call anxiety “anxiety.” Tuere calls it “wind.”','A mantra like “I’m okay” helps when I think “I should fix this.”']];
 const CRAVE=['Craving or aversion?','Appreciate that you noticed it. Say thank you!!','It needs to be loved.',['It’s a part of me that finds something important and is trying to serve me.','Let it stay and hang out in awareness, and extend it loving-kindness.']];
 const GOOD=jh=>['Feeling good?','Savor, surrender, rest. Don’t reach for more.','',['Don’t think about the pleasantness. Just stay with the direct experience.','Open, surrender, just savor, and allow the attention to rest.'].concat(jh?['Open up and abandon yourself to the pīti.','Look for ways I prevent myself from enjoying it, and just relax them.']:[])];
-const WANT=['Wanting the pleasant?','Desire for pleasant experiences prevents them.','Surrender to the flow.',['Realize · release · relish · remain.']];
+const WANT=['Wanting the pleasant?','Desire for pleasant experiences prevents them.','Surrender to the flow.',[]];
 const TRAIL=['Need a trailhead?','Really find things and emotions that resonate for me.','What does it feel like to come home?',['The joy in the corner of my smile — the more I crank it up, the more happiness.','Feel as if you’re resting in a hot tub.','Surrender to gravity.']];
 P.samadhi.rem=[W(1),T(1),STRAIN(1),SCAT(1),DULL(1,0),SOUND(0),CRAVE,GOOD(0),WANT];
 P.jhana.rem=[GOOD(1),WANT,TRAIL,W(1),T(1),STRAIN(1),SCAT(1),DULL(1,1),SOUND(1),CRAVE];
@@ -300,7 +300,7 @@ const drawHome=()=>{
   $('ivl').innerHTML=[0,5,10].map(m=>`<button data-i="${m}" aria-pressed="${m===ivl}">${m?'Every '+m+' min':'Off'}</button>`).join('');
   const x=P[prac];$('phint').textContent=x.hint;
   $('pcue').innerHTML=`<div class="pc"><b>${x.name}</b><ul>${x.cues.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
-  $('sits').innerHTML=x.rem.map(([t,m,q,l])=>`<details class="acc"><summary>${t}</summary>${m?`<p class="main">${m}</p>`:''}${q?`<p class="q">${q}</p>`:''}<ul>${l.map(y=>`<li>${y}</li>`).join('')}</ul></details>`).join('');
+  $('sits').innerHTML=x.rem.map(([t,m,q,l])=>`<details class="acc"><summary>${t}</summary>${m?`<p class="main">${m}</p>`:''}${q?`<p class="q">${q}</p>`:''}${l.length?`<ul>${l.map(y=>`<li>${y}</li>`).join('')}</ul>`:''}</details>`).join('');
   $('ntitle').textContent='Notes · '+x.name;
   const has=t=>!t||t.includes(x.k);
   $('lib').innerHTML=lib.filter(([,t])=>has(t)).map(([t,,l])=>`<details class="acc"><summary>${t}</summary><ul>${l.map(y=>Array.isArray(y)?y:[y,'']).filter(([,tg])=>has(tg)).map(([y])=>y[0]==='#'?`<h4>${y.slice(1)}</h4>`:`<li class="${t==='Phrases'?'ph':''}">${y}</li>`).join('')}</ul></details>`).join('');
@@ -319,7 +319,7 @@ const slides=()=>{const x=P[prac];return[
 `<h2>Welcome what’s here</h2><p class="say">This too is my home.</p><p>Even restlessness or resistance.</p>`,
 `<h2>Really take time to settle</h2><div class="orbw" aria-hidden="true"><div class="orb"></div><span class="lin">in</span><span class="lout">sink</span></div><p class="say">Relaaaaxx baby… It’s all good.</p><p>Drop shoulders. 3–4 deep, sinking, relaxing breaths. Invite tension to soften.</p>`,
 card('3 of 4',x.cards[0]),card('4 of 4 · '+x.name,x.cards[1]),
-`<p class="att"><span>Easy</span><span>Loving</span><span>Forgiving</span><span>Allowing</span></p><p class="say">Soften. Relax. Ease. Surrender.</p>`
+`<h2>Surrender.</h2><p>Let go of control, of being the doer.</p>`
 ]};
 let N=6;
 const build=()=>{const s=slides();N=s.length;deck.innerHTML=s.map(c=>`<div class="slide"><div class="ct">${c}</div></div>`).join('');prog.innerHTML='<i></i>'.repeat(N);
